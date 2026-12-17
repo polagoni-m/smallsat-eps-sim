@@ -29,8 +29,9 @@ A("isens", "Isens_pv"); A("vsens", "Vsens_pv"); A("cap", "Cin", "c", "Cin");
 A("ccs", "Port_in"); A("cvs", "Port_out");
 A("ind", "L", "l", "L_H"); A("res", "RL", "R", "RL"); A("isens", "Isens_L");
 A("cvs", "Battery");
-% output blocking (OR-ing) diode: stops the battery back-feeding the array
-add_block("fl_lib/Electrical/Electrical Elements/Diode", mdl + "/Dblock", "Vf", "Vf_block", "Ron", "0.01", "Goff", "1e-8"); S("simulink/Sources/Constant", "Vbat_c", "Value", "Vbat");
+% output blocking (OR-ing) diode: stops the battery back-feeding the array;
+% Goff = 1e-4 S leakage keeps the DAE well conditioned at the dark/light transitions
+add_block("fl_lib/Electrical/Electrical Elements/Diode", mdl + "/Dblock", "Vf", "Vf_block", "Ron", "0.01", "Goff", "1e-4"); S("simulink/Sources/Constant", "Vbat_c", "Value", "Vbat");
 A("s2ps", "S2PS_Vbat", "Unit", "V");
 A("psprod", "Prod_in"); A("psprod", "Prod_out");
 A("ps2s", "PS2S_V", "Unit", "V"); A("ps2s", "PS2S_I", "Unit", "A");
@@ -90,7 +91,7 @@ c("ZOH_V", "O1", "TW_Vlog", "I1"); c("ZOH_I", "O1", "TW_Ilog", "I1"); c("MPPT", 
 c("PS2S_V", "O1", "Ppv", "I1"); c("PS2S_I", "O1", "Ppv", "I2"); c("Ppv", "O1", "Epv", "I1");
 c("Epv", "O1", "TW_E", "I1");
 
-set_param(mdl, "Solver", "daessc", "RelTol", "1e-4", "MaxStep", "0.05");
+set_param(mdl, "Solver", "ode23t", "RelTol", "1e-4", "MaxStep", "0.05");
 Simulink.BlockDiagram.arrangeSystem(mdl);
 if nargin > 0
     save_system(mdl, fullfile(outDir, mdl + ".slx"));

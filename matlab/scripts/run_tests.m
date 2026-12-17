@@ -21,7 +21,7 @@ lines(end+1) = sprintf("Tests: %d  Passed: %d  Failed: %d  Incomplete: %d  Durat
 lines(end+1) = "";
 for k = 1:height(T)
     st = "PASS"; if T.Failed(k), st = "FAIL"; elseif T.Incomplete(k), st = "INCOMPLETE"; end
-    lines(end+1) = sprintf("%-10s %7.2f s  %s", st, T.Duration(k), T.Name(k)); %#ok<AGROW>
+    lines(end+1) = sprintf("%-10s %7.2f s  %s", st, T.Duration(k), string(T.Name(k))); %#ok<AGROW>
 end
 lines(end+1) = "";
 lines(end+1) = sprintf("Passed: %d, Failed: %d", nnz([results.Passed]), nnz([results.Failed]));
