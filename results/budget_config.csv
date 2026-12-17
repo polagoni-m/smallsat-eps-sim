@@ -1,0 +1,2 @@
+h,beta_deg,dt,thermal_warmup,N_orbits,Ns,Np,eta_track,eta_mppt,eta_pol,batt_Ns,batt_Np,soc0,bus_min,bus_max
+500000,0,1,4,15,10,2,0.998186414056882,0.95,0.9,4,3,0.95,12,16.4

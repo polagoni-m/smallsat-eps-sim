@@ -1,0 +1,31 @@
+* 10-cell string with bypass diodes, T=28 C
+.options TNOM=28 TEMP=28 RELTOL=1e-7 ABSTOL=1e-12 VNTOL=1e-9
+.model dcell D(IS=3.6445607744e-22 N=2.09999768 EG=4.496590207 XTI=3)
+.model dbyp D(IS=1.000000e-12 N=1)
+.subckt cell p n iph=1
+Iph n j DC {iph}
+D1 j n dcell
+Rsh j n 1000
+Rs j p 0.08080793463
+Dby n p dbyp
+.ends cell
+X1 n1 0 cell iph=1.2000969695e+00
+X2 n2 n1 cell iph=1.2000969695e+00
+X3 n3 n2 cell iph=1.2000969695e+00
+X4 n4 n3 cell iph=1.2000969695e+00
+X5 n5 n4 cell iph=1.2000969695e+00
+X6 n6 n5 cell iph=1.2000969695e+00
+X7 n7 n6 cell iph=1.2000969695e+00
+X8 n8 n7 cell iph=1.2000969695e+00
+X9 n9 n8 cell iph=1.2000969695e+00
+X10 n10 n9 cell iph=1.2000969695e+00
+Vs n10 0 DC 0
+.dc Vs -8 30 0.02
+.control
+set wr_singlescale
+set wr_vecnames
+option numdgt=10
+run
+wrdata out.txt v(n10) i(vs)
+.endc
+.end

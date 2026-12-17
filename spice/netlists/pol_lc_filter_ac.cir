@@ -1,0 +1,16 @@
+* buck output filter, control-to-output response (AC source amplitude = Vin)
+Vac a 0 DC 0 AC 16.4
+RL a b 0.02
+L1 b out 1e-05
+Resr out c 0.01
+C1 c 0 0.0001
+Rload out 0 5
+.ac dec 20 10 1e6
+.control
+set wr_singlescale
+set wr_vecnames
+option numdgt=10
+run
+wrdata out.txt vdb(out) vp(out)
+.endc
+.end

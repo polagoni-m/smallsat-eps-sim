@@ -1,0 +1,10 @@
+name,P_W,mode,on_s,period_s,start,orbit_avg_W,duty_pct
+OBC,1.5,always,NaN,NaN,,1.5,100
+EPS controller + telemetry,0.8,always,NaN,NaN,,0.799999999999979,99.9999999999973
+GNSS receiver,1,always,NaN,NaN,,1,100
+ADCS (wheels + sensors),4.5,always,NaN,NaN,,4.5,100
+UHF receiver,0.5,always,NaN,NaN,,0.5,100
+UHF beacon TX,4,pulse,10,100,,0.40169133192389,10.0422832980973
+S-band downlink TX,20,window,600,NaN,ecl_entry,2.11416490486258,10.5708245243129
+Payload imager,30,window,900,NaN,noon_centred,4.75158562367865,15.8386187455955
+Battery heater,3,eclipse,60,100,,0.681818181818182,22.7272727272727

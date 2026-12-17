@@ -1,0 +1,1 @@
+MPPT Simscape runs (3 x one orbit, 5677 s each): 231 s wall clock

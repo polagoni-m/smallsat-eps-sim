@@ -1,0 +1,31 @@
+analysis,case,metric,value,tolerance,pass
+cell_iv,G=1367 T=28C,max_abs_dI_A,7.251261918170611e-06,0.0001,True
+cell_iv,G=1367 T=28C,Pmp_rel_diff_pct,-3.485470086023575e-05,,
+cell_iv,G=1000 T=28C,max_abs_dI_A,6.293551411101772e-06,0.0001,True
+cell_iv,G=1000 T=28C,Pmp_rel_diff_pct,-3.617972640947751e-05,,
+cell_iv,G=500 T=28C,max_abs_dI_A,4.514338713901278e-06,0.0001,True
+cell_iv,G=500 T=28C,Pmp_rel_diff_pct,-3.2067785328256435e-05,,
+cell_iv,G=250 T=28C,max_abs_dI_A,3.049066581599369e-06,0.0001,True
+cell_iv,G=250 T=28C,Pmp_rel_diff_pct,-3.224199289533103e-05,,
+cell_iv,G=1367 T=-40C,max_abs_dI_A,6.0720610170397066e-06,0.0001,True
+cell_iv,G=1367 T=-40C,Pmp_rel_diff_pct,-2.190167788097979e-05,,
+cell_iv,G=1367 T=0C,max_abs_dI_A,6.724499979703091e-06,0.0001,True
+cell_iv,G=1367 T=0C,Pmp_rel_diff_pct,-3.212596424981311e-05,,
+cell_iv,G=1367 T=80C,max_abs_dI_A,8.137866001702715e-06,0.0001,True
+cell_iv,G=1367 T=80C,Pmp_rel_diff_pct,-4.8326072538711506e-05,,
+cell_iv,G=1367 T=120C,max_abs_dI_A,8.72988344540089e-06,0.0001,True
+cell_iv,G=1367 T=120C,Pmp_rel_diff_pct,-6.05990621829141e-05,,
+string_shading,uniform,max_abs_dI_A,0.00038512080530672677,0.002,True
+string_shading,uniform,Pmax_ngspice_W,28.0799901168,,
+string_shading,uniform,Pmax_rel_diff_pct,-3.5196495771727816e-05,,
+string_shading,one_cell_20pct,max_abs_dI_A,0.00038513998358102874,0.002,True
+string_shading,one_cell_20pct,Pmax_ngspice_W,24.43561887239,,
+string_shading,one_cell_20pct,Pmax_rel_diff_pct,-7.039338397309457e-05,,
+string_shading,three_cells_50pct,max_abs_dI_A,0.0003846286956735723,0.002,True
+string_shading,three_cells_50pct,Pmax_ngspice_W,17.194931058564002,,
+string_shading,three_cells_50pct,Pmax_rel_diff_pct,-0.0006921775081058768,,
+pol_filter_ac,Gvd,max_abs_dMag_dB,5.568523420151905e-10,0.05,True
+pol_filter_ac,Gvd,max_abs_dPhase_deg,3.4949323435284896e-09,0.5,True
+pol_filter_ac,Gvd,peak_mag_dB_ngspice,40.332493356,,
+pol_filter_ac,Gvd,peak_freq_Hz_ngspice,5011.8723363,,
+pol_filter_ac,Gvd,peak_freq_Hz_matlab,5011.87233627273,,

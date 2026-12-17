@@ -1,0 +1,49 @@
+MATLAB 26.2.0.3476561 (R2026b) Update 3
+Run: 2026-12-17 00:46
+Tests: 43  Passed: 43  Failed: 0  Incomplete: 0  Duration: 12.1 s
+
+PASS          0.38 s  BatteryTest/ocvEndpointsFromPaper
+PASS          0.03 s  BatteryTest/coulombCountingIsExact
+PASS          0.04 s  BatteryTest/dischargeDeliversRequestedPower
+PASS          0.02 s  BatteryTest/chargeCurrentLimited
+PASS          0.05 s  BatteryTest/constantVoltageNeverExceeded
+PASS          0.03 s  BatteryTest/rcRelaxesAfterLoad
+PASS          1.15 s  BudgetTest/busEnergyBalanceCloses
+PASS          0.01 s  BudgetTest/storedEnergyMatchesCoulombCount
+PASS          0.00 s  BudgetTest/batteryLossesArePositive
+PASS          0.01 s  BudgetTest/socStaysInBounds
+PASS          0.01 s  BudgetTest/busInsideRegulationWindow
+PASS          0.01 s  BudgetTest/orbitsReachPeriodicSteadyState
+PASS          0.00 s  BudgetTest/arrayNeverExceedsAvailablePower
+PASS          0.03 s  BudgetTest/loadProfileMatchesTable
+PASS          0.18 s  MPPTTest/dutyStaysInLimits
+PASS          0.01 s  MPPTTest/darkArrayParksDuty
+PASS          0.01 s  MPPTTest/convergesToMpp(alg=1,condition=1x2_double)
+PASS          0.00 s  MPPTTest/convergesToMpp(alg=1,condition=1x2_double_1)
+PASS          0.01 s  MPPTTest/convergesToMpp(alg=1,condition=1x2_double_2)
+PASS          0.00 s  MPPTTest/convergesToMpp(alg=2,condition=1x2_double)
+PASS          0.01 s  MPPTTest/convergesToMpp(alg=2,condition=1x2_double_1)
+PASS          0.00 s  MPPTTest/convergesToMpp(alg=2,condition=1x2_double_2)
+PASS          0.00 s  MPPTTest/convergesToMpp(alg=3,condition=1x2_double)
+PASS          0.00 s  MPPTTest/convergesToMpp(alg=3,condition=1x2_double_1)
+PASS          0.00 s  MPPTTest/convergesToMpp(alg=3,condition=1x2_double_2)
+PASS          0.08 s  OrbitTest/periodFollowsKepler
+PASS          0.02 s  OrbitTest/eclipseFractionAnalyticVsShadowFunction
+PASS          0.01 s  OrbitTest/noEclipseAboveBetaStar
+PASS          0.02 s  OrbitTest/shadowFunctionBoundedAndHasPenumbra
+PASS          0.01 s  OrbitTest/eclipseCentredOnHalfPeriod
+PASS          0.14 s  POLTest/plantDcGain
+PASS          0.36 s  POLTest/loopHasMargin
+PASS          5.11 s  POLTest/loadStepSettles
+PASS          0.12 s  PVModelTest/stcMatchesDatasheet
+PASS          0.02 s  PVModelTest/eolMatchesDatasheet
+PASS          0.02 s  PVModelTest/vocTemperatureCoefficient
+PASS          0.00 s  PVModelTest/vmpCoefficientIsPredictedWithinTenPercent
+PASS          0.01 s  PVModelTest/currentDecreasesWithVoltage
+PASS          0.00 s  PVModelTest/residualIsSatisfied
+PASS          0.02 s  PVModelTest/darkCellGivesZeroPower
+PASS          0.05 s  PVModelTest/uniformStringIsTenCells
+PASS          0.01 s  PVModelTest/shadedCellIsBypassed
+PASS          4.09 s  SimscapePVTest/simscapeMatchesAnalytic
+
+Passed: 43, Failed: 0
