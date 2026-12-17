@@ -50,9 +50,7 @@ def run(netlist: str, exe: str | None = None, keep: Path | None = None) -> tuple
     with tempfile.TemporaryDirectory() as td:
         cir = Path(td) / "run.cir"
         cir.write_text(netlist)
-        proc = subprocess.run(
-            [exe, "-b", "run.cir"], cwd=td, capture_output=True, text=True, check=False, timeout=300
-        )
+        proc = subprocess.run([exe, "-b", "run.cir"], cwd=td, capture_output=True, text=True, check=False, timeout=300)
         out = Path(td) / "out.txt"
         if not out.exists():
             raise RuntimeError(f"ngspice produced no output:\n{proc.stdout}\n{proc.stderr}")

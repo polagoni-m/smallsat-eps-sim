@@ -56,15 +56,7 @@ def read_bypass(path: Path) -> tuple[float, float]:
 
 
 def _control(outfile: str, vectors: str) -> str:
-    return (
-        ".control\n"
-        "set wr_singlescale\n"
-        "set wr_vecnames\n"
-        "option numdgt=10\n"
-        "run\n"
-        f"wrdata {outfile} {vectors}\n"
-        ".endc\n"
-    )
+    return f".control\nset wr_singlescale\nset wr_vecnames\noption numdgt=10\nrun\nwrdata {outfile} {vectors}\n.endc\n"
 
 
 def cell_model_line(p: CellParams) -> str:
@@ -82,15 +74,11 @@ def cell_iv_netlist(p: CellParams, g: float, t_c: float, outfile: str = "out.txt
         f"Rsh j 0 {p.rsh:.10g}\n"
         f"Rs j p {p.rs:.10g}\n"
         "Vs p 0 DC 0\n"
-        ".dc Vs -0.3 3.6 0.01\n"
-        + _control(outfile, "v(p) i(vs)")
-        + ".end\n"
+        ".dc Vs -0.3 3.6 0.01\n" + _control(outfile, "v(p) i(vs)") + ".end\n"
     )
 
 
-def string_netlist(
-    p: CellParams, g_cells: list[float], bypass: tuple[float, float], outfile: str = "out.txt"
-) -> str:
+def string_netlist(p: CellParams, g_cells: list[float], bypass: tuple[float, float], outfile: str = "out.txt") -> str:
     """Series string, one antiparallel bypass diode per cell, at the reference temperature."""
     is_bp, n_bp = bypass
     t_c = p.t_ref_k - 273.15
@@ -129,7 +117,5 @@ def lc_filter_netlist(
         f"Resr out c {resr:g}\n"
         f"C1 c 0 {c_f:g}\n"
         f"Rload out 0 {rload:g}\n"
-        ".ac dec 20 10 1e6\n"
-        + _control(outfile, "vdb(out) vp(out)")
-        + ".end\n"
+        ".ac dec 20 10 1e6\n" + _control(outfile, "vdb(out) vp(out)") + ".end\n"
     )

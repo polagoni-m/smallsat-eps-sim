@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-spice:
+    # MATLAB/Simulink cannot run here; see README "Tests" for the local R2026b run.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ngspice
+          ngspice -v | head -3 || true
+
+      - name: Install Python dependencies
+        run: python -m pip install numpy matplotlib pytest ruff
+
+      - name: Lint
+        run: ruff check spice
+
+      - name: Unit tests (parsing, netlists, committed results, ngspice smoke test)
+        run: pytest -v
+
+      - name: Re-run every ngspice analysis against the committed MATLAB exports
+        run: |
+          python -m spice.epsspice.compare --out "$RUNNER_TEMP/spice" \
+            --summary "$RUNNER_TEMP/spice_vs_matlab.csv" --netlists "$RUNNER_TEMP/netlists" --no-figure
+          cat "$RUNNER_TEMP/spice/ngspice_version.txt"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ngspice-results
+          path: ${{ runner.temp }}/spice*

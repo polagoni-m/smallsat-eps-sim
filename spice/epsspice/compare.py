@@ -61,11 +61,20 @@ def run_cells(p, exe, out: Path, nl_dir: Path | None):
         mask = (v_sp >= 0) & (i_m_at >= -0.05)
         err = np.abs(i_sp - i_m_at)[mask]
         pmp_sp, pmp_m = np.max(v_sp[mask] * i_sp[mask]), np.max(v_m * i_m)
-        summary.append(["cell_iv", f"G={c['G']:g} T={c['T']:g}C", "max_abs_dI_A", err.max(), TOL_CELL_A,
-                        bool(err.max() <= TOL_CELL_A)])
-        summary.append(["cell_iv", f"G={c['G']:g} T={c['T']:g}C", "Pmp_rel_diff_pct",
-                        100 * (pmp_sp - pmp_m) / pmp_m, "", ""])
-        rows += [[k, c["G"], c["T"], a, b] for a, b in zip(v_sp, i_sp)]
+        summary.append(
+            [
+                "cell_iv",
+                f"G={c['G']:g} T={c['T']:g}C",
+                "max_abs_dI_A",
+                err.max(),
+                TOL_CELL_A,
+                bool(err.max() <= TOL_CELL_A),
+            ]
+        )
+        summary.append(
+            ["cell_iv", f"G={c['G']:g} T={c['T']:g}C", "Pmp_rel_diff_pct", 100 * (pmp_sp - pmp_m) / pmp_m, "", ""]
+        )
+        rows += [[k, c["G"], c["T"], a, b] for a, b in zip(v_sp, i_sp, strict=True)]
         curves[k] = (c, v_sp, i_sp)
     write_csv(out / "cell_iv_ngspice.csv", ["case", "G_Wm2", "T_C", "V", "I"], rows)
     return summary, curves
@@ -93,10 +102,12 @@ def run_strings(p, exe, out: Path, nl_dir: Path | None):
         pm = v_sp * i_sp
         pmax_sp = pm[v_sp > 0].max()
         pmax_m = np.max(vm * im)
-        summary.append(["string_shading", name, "max_abs_dI_A", err.max(), TOL_STRING_A, bool(err.max() <= TOL_STRING_A)])
+        summary.append(
+            ["string_shading", name, "max_abs_dI_A", err.max(), TOL_STRING_A, bool(err.max() <= TOL_STRING_A)]
+        )
         summary.append(["string_shading", name, "Pmax_ngspice_W", pmax_sp, "", ""])
         summary.append(["string_shading", name, "Pmax_rel_diff_pct", 100 * (pmax_sp - pmax_m) / pmax_m, "", ""])
-        rows += [[name, a, b] for a, b in zip(v_sp, i_sp)]
+        rows += [[name, a, b] for a, b in zip(v_sp, i_sp, strict=True)]
         curves[name] = (vm, im, v_sp, i_sp)
     write_csv(out / "string_shading_ngspice.csv", ["case", "V", "I"], rows)
     return summary, curves
@@ -105,8 +116,12 @@ def run_strings(p, exe, out: Path, nl_dir: Path | None):
 def run_filter(exe, out: Path, nl_dir: Path | None):
     prm = read_csv(EXP / "pol_filter_params.csv")[0]
     nl = netlists.lc_filter_netlist(
-        float(prm["Vin_V"]), float(prm["L_H"]), float(prm["RL_ohm"]), float(prm["C_F"]),
-        float(prm["Resr_ohm"]), float(prm["Rload_ohm"]),
+        float(prm["Vin_V"]),
+        float(prm["L_H"]),
+        float(prm["RL_ohm"]),
+        float(prm["C_F"]),
+        float(prm["Resr_ohm"]),
+        float(prm["Rload_ohm"]),
     )
     keep = nl_dir / "pol_lc_filter_ac.cir" if nl_dir else None
     _, d = ngspice.run(nl, exe, keep)
@@ -120,16 +135,31 @@ def run_filter(exe, out: Path, nl_dir: Path | None):
     dph = (ph - phm_at + 180.0) % 360.0 - 180.0
     peak_f_sp, peak_f_m = f[np.argmax(mag)], fm[np.argmax(magm)]
     summary = [
-        ["pol_filter_ac", "Gvd", "max_abs_dMag_dB", np.abs(mag - magm_at).max(), TOL_MAG_DB,
-         bool(np.abs(mag - magm_at).max() <= TOL_MAG_DB)],
-        ["pol_filter_ac", "Gvd", "max_abs_dPhase_deg", np.abs(dph).max(), TOL_PHASE_DEG,
-         bool(np.abs(dph).max() <= TOL_PHASE_DEG)],
+        [
+            "pol_filter_ac",
+            "Gvd",
+            "max_abs_dMag_dB",
+            np.abs(mag - magm_at).max(),
+            TOL_MAG_DB,
+            bool(np.abs(mag - magm_at).max() <= TOL_MAG_DB),
+        ],
+        [
+            "pol_filter_ac",
+            "Gvd",
+            "max_abs_dPhase_deg",
+            np.abs(dph).max(),
+            TOL_PHASE_DEG,
+            bool(np.abs(dph).max() <= TOL_PHASE_DEG),
+        ],
         ["pol_filter_ac", "Gvd", "peak_mag_dB_ngspice", mag.max(), "", ""],
         ["pol_filter_ac", "Gvd", "peak_freq_Hz_ngspice", peak_f_sp, "", ""],
         ["pol_filter_ac", "Gvd", "peak_freq_Hz_matlab", peak_f_m, "", ""],
     ]
-    write_csv(out / "pol_gvd_ngspice.csv", ["f_Hz", "mag_dB", "phase_deg"],
-              [[a, b, c] for a, b, c in zip(f, mag, ph)])
+    write_csv(
+        out / "pol_gvd_ngspice.csv",
+        ["f_Hz", "mag_dB", "phase_deg"],
+        [[a, b, c] for a, b, c in zip(f, mag, ph, strict=True)],
+    )
     return summary, (f, mag, ph, fm, magm, phm)
 
 
@@ -145,8 +175,13 @@ def plot(cell_curves, string_curves, bode, path: Path) -> None:
             continue
         c, v, i = cell_curves[k]
         m = (np.asarray(c["V"]) >= 0) & (np.asarray(c["I"]) >= 0)
-        ax[0].plot(np.asarray(c["V"])[m], np.asarray(c["I"])[m], lw=2.2, alpha=0.5,
-                   label=f"MATLAB {c['G']:g} W/m², {c['T']:g} °C")
+        ax[0].plot(
+            np.asarray(c["V"])[m],
+            np.asarray(c["I"])[m],
+            lw=2.2,
+            alpha=0.5,
+            label=f"MATLAB {c['G']:g} W/m², {c['T']:g} °C",
+        )
         ms = (v >= 0) & (i >= 0)
         ax[0].plot(v[ms][::12], i[ms][::12], "k.", ms=3)
     ax[0].set(xlabel="Cell voltage (V)", ylabel="Cell current (A)", title="Cell I-V: MATLAB (lines) vs ngspice (dots)")
@@ -173,8 +208,12 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", type=Path, default=RES / "spice", help="output folder for ngspice CSVs")
     ap.add_argument("--summary", type=Path, default=RES / "spice_vs_matlab.csv")
-    ap.add_argument("--netlists", type=Path, default=ROOT / "spice" / "netlists",
-                    help="folder to save the generated netlists (use '' to skip)")
+    ap.add_argument(
+        "--netlists",
+        type=Path,
+        default=ROOT / "spice" / "netlists",
+        help="folder to save the generated netlists (use '' to skip)",
+    )
     ap.add_argument("--figure", type=Path, default=RES / "fig_spice_vs_matlab.png")
     ap.add_argument("--no-figure", action="store_true")
     args = ap.parse_args(argv)
