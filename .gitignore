@@ -1,0 +1,20 @@
+# Simulink / MATLAB generated
+slprj/
+*.slxc
+*.slx.autosave
+*.asv
+*.mex*
+codegen/
+*.lic
+license*.dat
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# local tools (e.g. an extracted ngspice)
+tools/

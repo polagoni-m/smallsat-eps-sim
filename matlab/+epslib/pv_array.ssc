@@ -1,0 +1,65 @@
+component pv_array
+% PV array (single-diode) : 1.5
+% Ns-series x Np-parallel array of identical single-diode cells with
+% irradiance G and cell temperature T as physical-signal inputs.
+%
+%   i_c = Iph(G,T) - I0(T)*(exp((v_c + i_c*Rs)/(N*Vt)) - 1) - (v_c + i_c*Rs)/Rsh
+%   Iph(G,T) = Iph0*(G/Gref)*(1 + TIPH1*(T - Tref))
+%   I0(T)    = I0ref*(T/Tref)^(XTI/N)*exp((T/Tref - 1)*EG/(N*Vt))
+%
+% Same equations as eps.pv_cell_at / eps.pv_cell_current, so the block can
+% be driven by an orbit temperature profile.
+
+inputs
+    G = {1367, 'W/m^2'}; % G:left
+    T = {301.15, 'K'};   % T:left
+end
+
+nodes
+    p = foundation.electrical.electrical; % +:left
+    n = foundation.electrical.electrical; % -:right
+end
+
+parameters
+    Iph0  = {1.2,    'A'};     % Photocurrent at Gref, Tref (per cell)
+    I0ref = {1e-21,  'A'};     % Diode saturation current at Tref (per cell)
+    N     = {2.1,    '1'};     % Ideality factor (per cell, lumped junctions)
+    Rs    = {0.08,   'Ohm'};   % Series resistance (per cell)
+    Rsh   = {1000,   'Ohm'};   % Shunt resistance (per cell)
+    Gref  = {1367,   'W/m^2'}; % Reference irradiance
+    Tref  = {301.15, 'K'};     % Reference temperature
+    XTI   = {3,      '1'};     % Saturation-current temperature exponent
+    EG    = {4.5,    'V'};     % Effective bandgap for I0(T), in volts (eV/q)
+    TIPH1 = {7e-4,   '1/K'};   % Relative photocurrent temperature coefficient
+    Ns    = {10,     '1'};     % Cells in series
+    Np    = {2,      '1'};     % Strings in parallel
+end
+
+parameters (Access = private)
+    kB = {1.380649e-23, 'J/K'};
+    qe = {1.602176634e-19, 'C'};
+end
+
+variables
+    i = {0, 'A'};   % Array current, positive out of the + terminal
+    v = {0, 'V'};   % Array voltage
+end
+
+branches
+    i : n.i -> p.i;
+end
+
+intermediates
+    Vt  = kB*T/qe;
+    vc  = v/Ns;
+    ic  = i/Np;
+    Iph = Iph0*(G/Gref)*(1 + TIPH1*(T - Tref));
+    I0  = I0ref*(T/Tref)^(XTI/N)*exp((T/Tref - 1)*EG/(N*Vt));
+end
+
+equations
+    v == p.v - n.v;
+    ic == Iph - I0*(exp((vc + ic*Rs)/(N*Vt)) - 1) - (vc + ic*Rs)/Rsh;
+end
+
+end
