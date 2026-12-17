@@ -66,7 +66,7 @@ classdef PVModelTest < matlab.unittest.TestCase
             V9 = 9*fzero(@(V) epsim.pv_cell_current(V, q) - 1.0, [0 3]);
             dV = Vs - V9;                                          % shaded cell + its bypass diode
             tc.verifyLessThan(dV, -0.5);
-            tc.verifyGreaterThan(dV, -0.8);                        % datasheet: Vf <= 0.8 V
+            tc.verifyGreaterThan(dV, -0.8);                        % datasheet typical Vf 0.8 V
         end
     end
 end

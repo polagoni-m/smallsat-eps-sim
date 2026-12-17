@@ -52,7 +52,7 @@ Note: in 5-parameter mode the Solar Cell block has no shunt resistance; the firs
 
 ### 3. Partial shading with bypass diodes ([string_shading_mpp_matlab.csv](results/string_shading_mpp_matlab.csv), [spice_vs_matlab.csv](results/spice_vs_matlab.csv))
 
-10-cell string, 1367 W/m², 28 °C. Bypass diode assumed IS = 1e-12 A, N = 1 (≈ 0.70 V at 620 mA; datasheet limit ≤ 0.8 V).
+10-cell string, 1367 W/m², 28 °C. Bypass diode assumed IS = 1e-12 A, N = 1 (≈ 0.70 V at 620 mA; the datasheet gives a typical V_f of 0.8 V at 620 mA, 25 °C).
 
 | Case | P_max MATLAB | P_max ngspice | Local maxima in P–V |
 |---|---|---|---|
@@ -120,12 +120,12 @@ Chain: array P_mp × η_track (P&O result above) × 0.95 (assumed MPPT converter
 | Load energy at bus | 28.47 Wh (18.05 W avg) | 28.47 Wh |
 | Battery I²R losses | 0.36 Wh | 0.37 Wh |
 | Eclipse load energy at bus | 10.65 Wh | 10.65 Wh |
-| **Power margin** | **+80.5 %** | **+58.8 %** |
+| **Power margin** = (available − load − battery loss) / (load + battery loss) | **+80.5 %** | **+58.8 %** |
 | **Max depth of discharge** | **27.5 %** | **28.0 %** |
 | Bus voltage range | 15.40–16.40 V | 15.38–16.40 V |
 | Within 12.0–16.4 V window / brownout | yes / none | yes / none |
 
-DoD reaches a periodic steady state after the second orbit (orbit-to-orbit SOC drift −0.05 %). Energy bookkeeping over 15 orbits: array − load − battery-terminal energy closes to 1e-10 Wh, and the battery's OCV-weighted charge matches the stored-energy change from the OCV(SOC) curve to 0.004 Wh ([energy_balance_BOL.csv](results/energy_balance_BOL.csv)).
+DoD reaches a periodic steady state after the second orbit (orbit-to-orbit SOC drift −0.05 %). Energy bookkeeping over 15 orbits: array − load − battery-terminal energy closes to 1e-10 Wh (a bookkeeping identity, since array power used is defined as load minus battery power; it only checks the summation), and the battery's OCV-weighted charge matches the stored-energy change from the OCV(SOC) curve to 0.004 Wh ([energy_balance_BOL.csv](results/energy_balance_BOL.csv)).
 
 ![budget](results/fig_power_budget.png)
 ![dod](results/fig_dod_orbits.png)
@@ -184,7 +184,7 @@ The Simulink models (`pv_iv_sweep`, `mppt_buck_avg`, `pol_buck_avg`) are generat
 - Converters are **averaged models**: no switching ripple, EMI, device losses or startup sequencing; converter efficiencies are fixed assumptions (95 % MPPT, 90 % POL).
 - **No radiation-degradation model**: EOL is the datasheet's 1E15 e⁻/cm² column applied as a scenario.
 - **Thermal model is one node** with assumed emissivity (0.85), heat capacity (2500 J/m²K) and Earth-IR view factor (0.3); no albedo, no conduction to the bus. The datasheet temperature coefficients are specified for 28–140 °C; the model extrapolates them to the cold eclipse-exit temperatures.
-- R_sh = 1000 Ω is assumed (no datasheet value). Bypass-diode Shockley parameters are assumed within the datasheet V_f limit.
+- R_sh = 1000 Ω is assumed (no datasheet value). Bypass-diode Shockley parameters are assumed (V_f ≈ 0.70 V at 620 mA vs the datasheet typical 0.8 V).
 - Battery: one cell type from Chen & Rincón-Mora (850 mAh polymer Li-ion, room temperature), same parameters for charge and discharge, no temperature or ageing effects, perfectly balanced cells.
 - The array is assumed sun-pointing (no cosine or attitude losses), β fixed at 0° for the whole run, Sun direction fixed.
 - The load list and duty cycles are illustrative design inputs, not a specific mission.
@@ -193,7 +193,7 @@ The Simulink models (`pv_iv_sweep`, `mppt_buck_avg`, `pol_buck_avg`) are generat
 
 ## References
 
-1. AZUR SPACE Solar Power GmbH, *TJ 3G30-Advanced (6x12) – 30% Triple-Junction Bare Solar Cells & Assemblies*, datasheet DB 00010893-01, issue date 11-Apr-2025. Values used: CIC columns BOL and 1E15, temperature coefficients, absorptivity ≤ 0.91, bypass diode V_f ≤ 0.8 V at 620 mA.
+1. AZUR SPACE Solar Power GmbH, *TJ 3G30-Advanced (6x12) – 30% Triple-Junction Bare Solar Cells & Assemblies*, datasheet DB 00010893-01, issue date 11-Apr-2025. Values used: CIC columns BOL and 1E15, temperature coefficients, absorptivity 0.91 (threshold value), bypass diode typical V_f 0.8 V at 620 mA. A later issue (DB 00010893-02, 24-Mar-2026) exists; the values here are from issue 01.
 2. M. Chen and G. A. Rincón-Mora, "Accurate electrical battery model capable of predicting runtime and I–V performance," *IEEE Trans. Energy Conversion*, vol. 21, no. 2, pp. 504–511, 2006 (Eqs. 2–7; 850 mAh cell; 4.1 V CV charge).
 3. O. Montenbruck and E. Gill, *Satellite Orbits: Models, Methods and Applications*, Springer, 2000, Sec. 3.4.2 (conical shadow model).
 4. J. R. Wertz and W. J. Larson (eds.), *Space Mission Analysis and Design*, 3rd ed., Microcosm, 1999, Ch. 5 (eclipse geometry) and Ch. 11 (power subsystem).

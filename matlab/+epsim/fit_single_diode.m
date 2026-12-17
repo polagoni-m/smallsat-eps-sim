@@ -12,8 +12,8 @@ function p = fit_single_diode(ds, opts)
 %     4) dP/dV  = 0 at (Vmp, Imp)
 %   Rsh is held fixed (opts.Rsh, default 1000 ohm) because the datasheet gives
 %   no slope at short circuit. The triple-junction cell is lumped into one
-%   diode, so the fitted ideality factor n is the sum over the three
-%   junctions (expected roughly 3-4).
+%   diode, so n is an effective (lumped) ideality factor; with the fixed
+%   Rsh the 3G30-Advanced fit gives n = 2.10 (BOL) and 2.18 (EOL).
 %
 %   Temperature behaviour uses the SPICE diode law (also used by the
 %   Simscape Solar Cell block and ngspice):

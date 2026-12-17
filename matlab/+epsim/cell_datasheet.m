@@ -20,8 +20,8 @@ ds.G_ref  = 1367;          % W/m^2, AM0 reference irradiance
 ds.T_ref  = 28 + 273.15;   % K, measurement temperature
 ds.area   = 71.25e-4;      % m^2, cell area (assembly glass area 72.65 cm^2)
 ds.area_glass = 72.65e-4;  % m^2
-ds.absorptivity = 0.91;    % "Absorptivity value <= 0.91 (100 um AR coverglass)"
-ds.bypass_vf_max = 0.8;    % V at 620 mA, external Si protection diode (assemblies)
+ds.absorptivity = 0.91;    % threshold absorptivity 0.91 (100 um AR coverglass)
+ds.bypass_vf_max = 0.8;    % V at 620 mA, typical value, external Si protection diode (assemblies)
 
 switch upper(string(condition))
     case "BOL"

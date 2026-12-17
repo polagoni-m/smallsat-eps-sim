@@ -7,7 +7,7 @@ component pv_array
 %   Iph(G,T) = Iph0*(G/Gref)*(1 + TIPH1*(T - Tref))
 %   I0(T)    = I0ref*(T/Tref)^(XTI/N)*exp((T/Tref - 1)*EG/(N*Vt))
 %
-% Same equations as eps.pv_cell_at / eps.pv_cell_current, so the block can
+% Same equations as epsim.pv_cell_at / epsim.pv_cell_current, so the block can
 % be driven by an orbit temperature profile.
 
 inputs
