@@ -8,4 +8,5 @@ prm.P_dark = 0.5;    % W, below this the array is treated as dark
 prm.eps_g = 1e-3;    % 1/ohm, IncCond dead band on dI/dV + I/V
 prm.eps_v = 1e-4;    % V, IncCond "no voltage change" threshold
 prm.eps_i = 1e-4;    % A, IncCond "no current change" threshold
+prm.n_idle = 10;     % IncCond-reprobe: idle steps before a forced probe (1 s at 10 Hz)
 end
