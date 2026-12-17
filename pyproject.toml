@@ -1,0 +1,16 @@
+[project]
+name = "smallsat-eps-sim-spice"
+version = "0.1.0"
+description = "ngspice cross-checks and result checks for the smallsat-eps-sim MATLAB models"
+requires-python = ">=3.10"
+dependencies = ["numpy", "matplotlib"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["spice/tests"]
