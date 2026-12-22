@@ -202,6 +202,10 @@ The Simulink models (`pv_iv_sweep`, `mppt_buck_avg`, `pol_buck_avg`) are generat
 7. ngspice User's Manual, version 47 (diode model temperature equations, `wrdata`).
 8. T. Esram and P. L. Chapman, "Comparison of photovoltaic array maximum power point tracking techniques," *IEEE Trans. Energy Conversion*, vol. 22, no. 2, pp. 439–449, 2007 (P&O and IncCond).
 
+## Docs
+
+- [Design notes](docs/DESIGN_NOTES.md): pipeline, key equations, design choices and where each result comes from.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
