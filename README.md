@@ -1,5 +1,9 @@
 # smallsat-eps-sim
 
+![Simulated solar-array MPPT over one LEO orbit](docs/media/demo.gif)
+
+*Simulink/Simscape simulation of solar-array MPPT over one 500 km LEO orbit: available MPP power vs perturb-and-observe and incremental conductance, sped up (committed `results/mppt_trace_po.csv` and `results/mppt_trace_inccond.csv`)*
+
 Simulation study of a small-satellite electrical power system (EPS): a triple-junction solar array fitted to a public datasheet, MPPT on an averaged buck converter, a Li-ion battery with CC-CV charging, a LEO orbit power budget with depth of discharge over 15 orbits, a 5 V point-of-load regulator loop, and ngspice cross-checks. Built in MATLAB/Simulink/Simscape Electrical (R2026b) with ngspice.
 
 **Simulation only — no hardware.** Every number below comes from a run stored in [`results/`](results/). Model parameters come from datasheets and papers (cited below), not from measurements.
